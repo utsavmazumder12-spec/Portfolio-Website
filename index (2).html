@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utsav Mazumder — Financial Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1a17;
+    --paper:#f4f1e8;
+    --ledger:#dcd6c4;
+    --moss:#41563f;
+    --moss-deep:#26362a;
+    --gold:#a8823a;
+    --line:#c9c2ab;
+    --white:#fffdf7;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold); color:var(--white);}
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+
+  /* Ledger rule background texture */
+  .ruled{
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 38px,
+      var(--line) 38px,
+      var(--line) 39px
+    );
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(244,241,232,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    letter-spacing:0.01em;
+  }
+  .navlinks{display:flex; gap:28px; font-family:'IBM Plex Mono', monospace; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em;}
+  .navlinks a{padding-bottom:3px; border-bottom:1px solid transparent; transition:border-color .2s, color .2s;}
+  .navlinks a:hover{border-color:var(--gold); color:var(--moss-deep);}
+
+  /* HERO */
+  .hero{
+    padding:110px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative; z-index:2;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--moss);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--gold);}
+  h1.name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(3rem, 8vw, 5.6rem);
+    line-height:0.98;
+    letter-spacing:-0.01em;
+    color:var(--moss-deep);
+  }
+  h1.name em{font-style:italic; font-weight:400; color:var(--gold);}
+  .role-ticker{
+    margin-top:22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.95rem;
+    color:var(--ink);
+    display:flex; flex-wrap:wrap; gap:6px 14px;
+  }
+  .role-ticker span{
+    padding:3px 10px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:var(--white);
+  }
+  .hero-desc{
+    margin-top:34px;
+    max-width:620px;
+    font-size:1.08rem;
+    color:#2c3a33;
+    line-height:1.7;
+  }
+  .hero-cta{
+    margin-top:38px;
+    display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:13px 24px;
+    border:1px solid var(--moss-deep);
+    transition:all .2s ease;
+  }
+  .btn.solid{background:var(--moss-deep); color:var(--paper);}
+  .btn.solid:hover{background:var(--gold); border-color:var(--gold); color:var(--white);}
+  .btn.outline:hover{background:var(--moss-deep); color:var(--paper);}
+
+  /* ticking chart signature in hero */
+  .chart-signature{
+    position:absolute; right:-40px; top:60px; width:46%; max-width:480px; opacity:0.9; z-index:1;
+  }
+  .chart-signature svg{width:100%; height:auto;}
+  @media (max-width:880px){ .chart-signature{display:none;} }
+
+  section{padding:74px 0;}
+  .section-head{
+    display:flex; align-items:baseline; gap:16px; margin-bottom:40px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:16px;
+  }
+  .section-num{font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--gold);}
+  h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:2rem;
+    color:var(--moss-deep);
+  }
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px;}
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{margin-bottom:16px; color:#2c3a33; font-size:1.02rem;}
+  .stat-card{
+    background:var(--white); border:1px solid var(--line); padding:22px 22px;
+    display:grid; grid-template-columns:1fr 1fr; gap:18px 20px;
+  }
+  .stat{border-left:2px solid var(--gold); padding-left:12px;}
+  .stat .num{font-family:'Fraunces', serif; font-size:1.7rem; font-weight:600; color:var(--moss-deep);}
+  .stat .lbl{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:#6a6250; margin-top:2px;}
+
+  /* EXPERIENCE */
+  .xp-item{
+    display:grid; grid-template-columns:170px 1fr; gap:28px;
+    padding:26px 0; border-bottom:1px solid var(--line);
+  }
+  .xp-item:first-of-type{padding-top:0;}
+  .xp-date{font-family:'IBM Plex Mono', monospace; font-size:0.82rem; color:var(--gold); padding-top:4px;}
+  .xp-role{font-family:'Fraunces', serif; font-size:1.25rem; font-weight:600; color:var(--moss-deep);}
+  .xp-org{font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color:#6a6250; margin:4px 0 12px;}
+  .xp-item ul{padding-left:18px; color:#2c3a33;}
+  .xp-item li{margin-bottom:6px;}
+  @media (max-width:700px){.xp-item{grid-template-columns:1fr;}}
+
+  /* EDUCATION */
+  .edu-table{width:100%; border-collapse:collapse;}
+  .edu-table th{
+    text-align:left; font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    text-transform:uppercase; letter-spacing:0.05em; color:#6a6250;
+    padding-bottom:12px; border-bottom:1px solid var(--ink);
+  }
+  .edu-table td{
+    padding:16px 8px; border-bottom:1px solid var(--line); vertical-align:top;
+  }
+  .edu-table td:first-child{padding-left:0;}
+  .edu-degree{font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; color:var(--moss-deep);}
+  .edu-inst{font-size:0.9rem; color:#6a6250;}
+  .edu-score{
+    font-family:'IBM Plex Mono', monospace; font-weight:500; color:var(--moss);
+    white-space:nowrap;
+  }
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:760px){.skills-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-cell{background:var(--white); padding:24px 22px;}
+  .skill-cell .tag{font-family:'IBM Plex Mono', monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold); margin-bottom:8px;}
+  .skill-cell h3{font-family:'Fraunces', serif; font-size:1.08rem; font-weight:600; margin-bottom:8px; color:var(--moss-deep);}
+  .skill-cell p{font-size:0.88rem; color:#4a5148;}
+
+  /* PROJECTS */
+  .proj{
+    border:1px solid var(--line); background:var(--white);
+    padding:32px; margin-bottom:22px; position:relative;
+  }
+  .proj::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--gold);
+  }
+  .proj-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .proj h3{font-family:'Fraunces', serif; font-weight:600; font-size:1.4rem; color:var(--moss-deep);}
+  .proj-date{font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--gold);}
+  .proj ul{padding-left:18px; color:#2c3a33;}
+  .proj li{margin-bottom:7px;}
+
+  /* CONTACT */
+  .contact-band{
+    background:var(--moss-deep); color:var(--paper); padding:90px 0;
+  }
+  .contact-band h2{color:var(--paper);}
+  .contact-band .section-head{border-color:rgba(244,241,232,0.25);}
+  .contact-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:start;}
+  @media (max-width:800px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-lead{font-size:1.2rem; font-family:'Fraunces', serif; font-style:italic; line-height:1.5; max-width:480px;}
+  .contact-list{display:flex; flex-direction:column; gap:0;}
+  .contact-list a{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 0; border-bottom:1px solid rgba(244,241,232,0.2);
+    font-family:'IBM Plex Mono', monospace; font-size:0.95rem;
+    transition:padding-left .2s ease, color .2s ease;
+  }
+  .contact-list a:hover{padding-left:10px; color:var(--gold);}
+  .contact-list .k{color:rgba(244,241,232,0.6); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;}
+
+  footer{
+    background:var(--moss-deep); color:rgba(244,241,232,0.5);
+    text-align:center; padding:22px 0; font-family:'IBM Plex Mono', monospace; font-size:0.75rem;
+    border-top:1px solid rgba(244,241,232,0.15);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">Utsav Mazumder</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="chart-signature" aria-hidden="true">
+    <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="0,260 40,240 80,255 120,190 160,205 200,140 240,160 280,95 320,110 360,55 400,70"
+        fill="none" stroke="#a8823a" stroke-width="2.5"/>
+      <polyline points="0,300 40,290 80,296 120,270 160,278 200,240 240,255 280,210 320,222 360,180 400,195"
+        fill="none" stroke="#41563f" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+      <g fill="#26362a">
+        <circle cx="400" cy="70" r="4"/>
+      </g>
+      <text x="365" y="50" font-family="IBM Plex Mono, monospace" font-size="12" fill="#26362a">BUY</text>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow">Bhilai, Chhattisgarh, India</div>
+    <h1 class="name">Utsav<br><em>Mazumder</em></h1>
+    <div class="role-ticker">
+      <span>Financial Analyst</span>
+      <span>Equity Research</span>
+      <span>Valuation Modeling</span>
+      <span>MBA — Finance</span>
+    </div>
+    <p class="hero-desc">
+      Finance professional with an MBA in Finance and hands-on postgraduate training in financial
+      modeling, valuation, and equity research. I build DCF models, trading comparables, and
+      research reports the way an analyst reads a balance sheet — line by line, assumption by
+      assumption — and I'm looking for a role where that rigor adds real value.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn solid">Get in touch</a>
+      <a href="#projects" class="btn outline">View projects</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>
+          I'm a finance professional based in Bhilai, India, building toward a career in credit
+          and financial analysis. My foundation spans an MBA in Finance, a Bachelor's degree with
+          a strong CGPA, and current postgraduate training in the Financial Analysis Program (PGFAP)
+          at Imarticus Learning — where I've focused on financial modeling, business valuation,
+          and equity research.
+        </p>
+        <p>
+          I've worked hands-on with clients in wealth management and sales advisory roles, and more
+          recently built out full valuation workbooks and equity research reports independently —
+          from DCF mechanics to trading comparables to football field analysis. I care about getting
+          the model right before I care about the story it tells.
+        </p>
+      </div>
+      <div class="stat-card">
+        <div class="stat"><div class="num">8.03</div><div class="lbl">MBA CGPA</div></div>
+        <div class="stat"><div class="num">8.93</div><div class="lbl">BBA CGPA</div></div>
+        <div class="stat"><div class="num">87%</div><div class="lbl">Class 10th</div></div>
+        <div class="stat"><div class="num">83%</div><div class="lbl">Class 12th</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Experience</h2>
+    </div>
+
+    <div class="xp-item">
+      <div class="xp-date">01/2025 –<br>04/2025</div>
+      <div>
+        <div class="xp-role">Call and Sales Intern</div>
+        <div class="xp-org">Vainavin Corporate — Bhilai, India</div>
+        <ul>
+          <li>Reached out to prospective clients to explain financial products and services, generating leads and scheduling appointments for senior advisors.</li>
+          <li>Maintained client databases, followed up on inquiries, and supported the sales team in achieving monthly targets.</li>
+          <li>Strengthened communication skills, product knowledge, and client relationship management in financial services.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xp-item">
+      <div class="xp-date">05/2024 –<br>08/2024</div>
+      <div>
+        <div class="xp-role">Finance Intern</div>
+        <div class="xp-org">Finamics Capital — Nagpur, India</div>
+        <ul>
+          <li>Assisted in developing investment strategies tailored to client profiles as part of the wealth management team.</li>
+          <li>Conducted research on financial products including mutual funds and equities, and supported preparation of client reports and presentations.</li>
+          <li>Gained exposure to client interactions, portfolio monitoring, and financial planning tools.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Education</h2>
+    </div>
+    <table class="edu-table">
+      <thead>
+        <tr><th>Program</th><th>Institution</th><th>Score</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="edu-degree">Postgraduate Financial Analysis Program (PGFAP)</div><div class="edu-inst">03/2026 – Present</div></td>
+          <td class="edu-inst">Imarticus Learning</td>
+          <td class="edu-score">In progress</td>
+        </tr>
+        <tr>
+          <td><div class="edu-degree">MBA (Integrated) — Finance</div><div class="edu-inst">2020 – 2025 · RCOEM, Nagpur</div></td>
+          <td class="edu-inst">RCOEM</td>
+          <td class="edu-score">8.03 CGPA</td>
+        </tr>
+        <tr>
+          <td><div class="edu-degree">BBA</div><div class="edu-inst">RCOEM, Nagpur</div></td>
+          <td class="edu-inst">RCOEM</td>
+          <td class="edu-score">8.93 CGPA</td>
+        </tr>
+        <tr>
+          <td><div class="edu-degree">Class 12th</div><div class="edu-inst">07/2020 · Delhi Public School, Durg</div></td>
+          <td class="edu-inst">Delhi Public School</td>
+          <td class="edu-score">83%</td>
+        </tr>
+        <tr>
+          <td><div class="edu-degree">Class 10th</div><div class="edu-inst">04/2018 · Delhi Public School, Durg</div></td>
+          <td class="edu-inst">Delhi Public School</td>
+          <td class="edu-score">87%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <div class="tag">Technical</div>
+        <h3>Financial Markets</h3>
+        <p>Working knowledge of equities, mutual funds, and broader market instruments.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="tag">Technical</div>
+        <h3>Financial Product Research</h3>
+        <p>Research and comparison of mutual funds, equities, and client-facing financial products.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="tag">Technical</div>
+        <h3>Tax Knowledge</h3>
+        <p>Foundational understanding of taxation principles as applied to individual and client finances.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="tag">Technical</div>
+        <h3>Mutual Funds</h3>
+        <p>Fund fundamentals, performance metrics, and suitability for client portfolios.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="tag">Technical</div>
+        <h3>Microsoft Excel</h3>
+        <p>Financial modeling, DCF construction, sensitivity tables, and valuation workbooks.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="tag">Soft Skill</div>
+        <h3>Client Relationship Management</h3>
+        <p>Client communication, lead follow-up, and relationship management from advisory internships.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="tag">Soft Skill</div>
+        <h3>Communication</h3>
+        <p>Clear, structured communication across client-facing and research contexts.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="tag">Soft Skill</div>
+        <h3>Teamwork</h3>
+        <p>Collaborative work within sales and wealth management teams toward shared targets.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="tag">Soft Skill</div>
+        <h3>Adaptability &amp; Problem-Solving</h3>
+        <p>Comfortable adjusting to new tools, product areas, and client needs on the fly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <h3>NVIDIA Corporation — Equity Research &amp; Valuation</h3>
+        <div class="proj-date">2026</div>
+      </div>
+      <ul>
+        <li>Built a full DCF valuation workbook with corrected formulas, sensitivity tables, and peer comps against AVGO, TSM, and QCOM.</li>
+        <li>Constructed a trading comparables workbook from scratch across nine peer companies with a football field analysis.</li>
+        <li>Authored an 11-page equity research report culminating in a BUY recommendation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Get in touch</h2>
+    </div>
+    <div class="contact-grid">
+      <p class="contact-lead">Open to Credit Analyst, Financial Analyst, and FP&amp;A roles.
+      If you're looking for someone who reads a model line by line, I'd love to talk.</p>
+      <div class="contact-list">
+        <a href="mailto:utsav.mazumder12@gmail.com">
+          <span class="k">Email</span><span>utsav.mazumder12@gmail.com</span>
+        </a>
+        <a href="tel:+917879731809">
+          <span class="k">Mobile</span><span>+91 7879731809</span>
+        </a>
+        <a href="https://www.linkedin.com/in/utsav-mazumder-78a50523a" target="_blank" rel="noopener">
+          <span class="k">LinkedIn</span><span>linkedin.com/in/utsav-mazumder-78a50523a</span>
+        </a>
+        <a href="#" onclick="return false;">
+          <span class="k">Location</span><span>Bhilai, Chhattisgarh, India</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Utsav Mazumder. Built with care, one line item at a time.
+</footer>
+
+</body>
+</html>
